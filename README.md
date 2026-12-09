@@ -1,6 +1,6 @@
 # auto-study
 
-让您的智能体进行网课学习 —— 超星学习通（mooc1.chaoxing.com）课程自动播放 + 章节测验工作流。
+让您的智能体进行网课学习 —— 课程自动播放 + 章节测验工作流。
 
 > 仅供个人学习辅助与技术研究。使用或分发前请先读文末的免责声明。
 
@@ -16,6 +16,7 @@
 
 不需要服务端、不需要数据库、不需要 Python。所有状态都放在 `config/course.json` 和浏览器 `localStorage` 里。
 
+> 此项目需要智能体拥有定时任务以及browse能力,本项目基于豆包进行开发
 
 把"盯视频 + 手工做章节测验"这件事拆成三块可独立维护的部件：
 
@@ -59,7 +60,7 @@ auto-study/
 │  └─ build-cron-queries.ps1  由 cron-jobs.json 生成 10 个任务的 schedule 与 query
 ```
 
-`logs/` 不在仓库里，是运行 `build-cron-queries.ps1` 时按需生成的本地目录（已在 `.gitignore` 中排除）。
+`logs/` 不在仓库里，是运行 `build-cron-queries.ps1` 时按需生成的本地目录。
 
 ## 关键约束（别绕过去试）
 
