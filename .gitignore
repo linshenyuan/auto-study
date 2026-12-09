@@ -1,0 +1,9 @@
+# 真实配置不入库
+config/course.json
+config/cron-jobs.json
+
+logs/
+*.tmp
+*.log
+node_modules/
+Thumbs.db

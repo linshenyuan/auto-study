@@ -1,0 +1,36 @@
+{
+  "_comment": "把本文件复制为 config/course.json 再填值。course.json 已在 .gitignore 里排除，不会进仓库。",
+  "course": {
+    "name": "<课程名>",
+    "teacher": "<教师>",
+    "courseId": "<courseId>",
+    "clazzid": "<clazzid>",
+    "cpi": "<cpi>",
+    "enc": "<enc>"
+  },
+  "urls": {
+    "studentStudy": "https://mooc1.chaoxing.com/mooc-ans/mycourse/studentstudy?chapterId={chapterId}&courseId={courseId}&clazzid={clazzid}&enc={enc}",
+    "cardsVideo": "https://mooc1.chaoxing.com/mooc-ans/knowledge/cards?clazzid={clazzid}&courseid={courseId}&knowledgeid={chapterId}&num=0&ut=s&cpi={cpi}&v=2025-0424-1038-3&mooc2=0&isMicroCourse=false&editorPreview=0",
+    "cardsQuiz": "https://mooc1.chaoxing.com/mooc-ans/knowledge/cards?clazzid={clazzid}&courseid={courseId}&knowledgeid={chapterId}&num=1&ut=s&cpi={cpi}&v=2025-0424-1038-3&mooc2=0&isMicroCourse=false&editorPreview=0"
+  },
+  "rules": {
+    "rate": 1,
+    "muted": true,
+    "lockedRate": "播放器强制 1x，不要尝试倍速",
+    "completionSignal": "目录绿勾 / 页面文字「任务点已完成」/ video.ended，不看进度条数字",
+    "minPlayRatio": 0.9,
+    "cxLogMax": 50,
+    "skip": []
+  },
+  "sections": [
+    { "no": "1.1", "chapterId": "<chapterId>", "type": "video", "status": "pending" },
+    { "no": "1.2", "chapterId": "<chapterId>", "type": "video", "status": "pending" }
+  ],
+  "progress": {
+    "currentSection": "1.1",
+    "nextSection": "1.2",
+    "doneCount": 0,
+    "updatedAt": ""
+  },
+  "_howToFill": "打开课程目录页，URL 里的 courseId / clazzid / enc 直接抄；章节 id 是 knowledgeid 或 chapterId 参数；type 填 video / reading / survey，不做的小节加到 rules.skip。"
+}

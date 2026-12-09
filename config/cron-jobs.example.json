@@ -1,0 +1,25 @@
+{
+  "_comment": "把本文件复制为 config/cron-jobs.json 再用。cron-jobs.json 已在 .gitignore 里排除；任务 id 属于个人账号，不要提交。",
+  "platformConstraints": {
+    "minExecIntervalSec": 3600,
+    "note": "同一任务两次执行最小间隔 1 小时；*/N（N<60）表达式服务端直接拒绝，报 cron interval too short, minExecInterval=3600 second。",
+    "implication": "6 分钟一轮只能由 10 个任务错峰拼出来：每小时 00/06/12/18/24/30/36/42/48/54 各一个任务。",
+    "runtime": "本地电脑。必须本地，因为要驱动本机浏览器与已登录的学习通会话。",
+    "deadline": "<YYYY-MM-DD HH:MM:SS>"
+  },
+  "scheduleWindow": "7-23",
+  "jobs": [
+    { "title": "超星刷课巡查-00", "minute": "0" },
+    { "title": "超星刷课巡查-06", "minute": "6" },
+    { "title": "超星刷课巡查-12", "minute": "12" },
+    { "title": "超星刷课巡查-18", "minute": "18" },
+    { "title": "超星刷课巡查-24", "minute": "24" },
+    { "title": "超星刷课巡查-30", "minute": "30" },
+    { "title": "超星刷课巡查-36", "minute": "36" },
+    { "title": "超星刷课巡查-42", "minute": "42" },
+    { "title": "超星刷课巡查-48", "minute": "48" },
+    { "title": "超星刷课巡查-54", "minute": "54" }
+  ],
+  "scheduleTemplate": "{minute} 7-23 * * *",
+  "queryTemplate": "本次请求由「{title}」定时任务触发。先 Read <项目绝对路径>\\docs\\SOP.md 按规程执行，本轮硬限 3 分钟，禁止长跑和 waitForTimeout 等待视频推进。1) 用 mcp__browse__tabs 复用 id=cx-study 的常开 tab（无则 new+keepOpen，绝不关闭），必要时 goto 当前节学习页点「视频」；2) 只做一次 probe：读 video.currentTime/duration/paused，暂停就 play()，静音 1 倍速（绝不倍速），弹题交页面扩展，cx_log 裁到 50 条；3) 未播完即结束；4) ended=true 或页面出现「任务点已完成/待测验」且本节测验未做 → 本轮直接做本节测验（num=1 卡片页截图读题、点选复核、提交、读分），做完即结束；5) 3 分钟做不完就停，不得提交未复核答案。收尾把 2-4 句报告写到当前会话正文（进度、得分、当前节、下一节）。参数与章节表见 config/course.json；按要求跳过阅读与问卷小节。当前进度以 config/course.json 的 progress 字段为准。"
+}
