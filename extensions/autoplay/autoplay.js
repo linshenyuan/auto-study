@@ -1,4 +1,4 @@
-// 学习通自动播放 / 自动答弹题（扩展版 v9，按 config/course.json 的章节表显示节号）
+// 网课自动播放 / 自动答弹题（扩展版 v9，按 config/course.json 的章节表显示节号）
 // 章节表 SECTIONS 留空也能跑，只是标题栏显示 [?]；要与课程目录一致时按顺序填 [节号, chapterId]，cx_log 保留 50 条
 // 与 chaoxing_autoplay.js 逻辑一致，但作为扩展常驻，刷新页面后自动生效，无需手动注入。
 // 工作机制：
@@ -263,5 +263,5 @@
     setInterval(tick, 2000);
     // 等 DOM 起来再首次巡检
     setTimeout(tick, 3000);
-    try { console.log('[学习通助手] 自动播放/自动答题已启动'); } catch (e) {}
+    try { console.log('[网课助手] 自动播放/自动答题已启动'); } catch (e) {}
 })();
