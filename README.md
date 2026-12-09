@@ -4,6 +4,19 @@
 
 > 仅供个人学习辅助与技术研究。使用或分发前请先读文末的免责声明。
 
+## 环境要求
+
+| 项 | 要求 | 说明 |
+|---|---|---|
+| 浏览器 | Chrome / Edge（Chromium 内核） | 扩展用 MV3，需支持 `world: "MAIN"` 内容脚本 |
+| 扩展 | 本仓库 `extensions/` 下两个 | 见下方安装步骤 |
+| 智能体/自动化 | 支持 browse relay 客户端 | 用来把 `scripts/*.js` 送进浏览器执行；没有它就只能手动点 |
+| Shell | PowerShell 7+（Windows） | 只有 `scripts/cx_ui.ps1` 兜底脚本需要 |
+| Node.js | 18+（可选） | 仅当你想把 `scripts/*.js` 拿到本地跑 lint / 调试 |
+
+不需要服务端、不需要数据库、不需要 Python。所有状态都放在 `config/course.json` 和浏览器 `localStorage` 里。
+
+
 把"盯视频 + 手工做章节测验"这件事拆成三块可独立维护的部件：
 
 | 部件 | 位置 | 职责 |
@@ -44,8 +57,9 @@ auto-study/
 │  ├─ quiz-submit.js      browse execute：提交 → 确定 → 读分
 │  ├─ cx_ui.ps1           browse 不可用时的截图 / 精确点击兜底
 │  └─ build-cron-queries.ps1  由 cron-jobs.json 生成 10 个任务的 schedule 与 query
-└─ logs/                  本地留档，不入库
 ```
+
+`logs/` 不在仓库里，是运行 `build-cron-queries.ps1` 时按需生成的本地目录（已在 `.gitignore` 中排除）。
 
 ## 关键约束（别绕过去试）
 
@@ -71,4 +85,6 @@ auto-study/
 
 ## 许可
 
-未附许可证时默认保留所有权利（All rights reserved）。如需他人自由使用，请自行添加 LICENSE（如 MIT），并自行承担随之而来的责任。
+[MIT](LICENSE) © 2026 auto-study contributors
+
+即你可以自由使用、修改、分发、商用本代码，唯一条件是保留版权与许可声明；作者不提供任何担保。免责声明中的条款不因 MIT 而失效，使用者仍需自行承担合规与账号风险。

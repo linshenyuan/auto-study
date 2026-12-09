@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "学习通视频防暂停",
+  "name": "网课视频防暂停",
   "version": "1.0",
-  "description": "阻止学习通视频在鼠标移开或窗口失焦时自动暂停，保留手动暂停能力。",
+  "description": "阻止网课视频在鼠标移开或窗口失焦时自动暂停，保留手动暂停能力。",
   "content_scripts": [
     {
       "matches": [

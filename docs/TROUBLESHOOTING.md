@@ -31,5 +31,3 @@
 - `page.bringToFront()` 被 relay 拒绝。
 - 内置浏览器（omni / gcu / computer_use）已明确禁用，只用本机 Chrome + browse relay。
 - browse 不可用时兜底：`scripts/cx_ui.ps1 -Action shot|click|dclick|text|key|cursor`；或 `Get-Process chrome | Select MainWindowTitle` 读标题（形如 `[3.12] 5:20/19:09 播放`）。
-
-## 已确认答错的题（复盘用）
