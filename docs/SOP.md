@@ -2,14 +2,14 @@
 
 一轮只做一件事，硬限 3 分钟。做不完就收尾，交给下一轮——长跑会占住执行队列，把后面到点的轮次直接吞掉。
 
-## 0. 前置
+## 1. 前置
 
 - 课程参数、章节 id、当前进度：`config/course.json`。
 - 只用一个常开的 agent tab：`mcp__browse__tabs` 选 id=`cx-study`（`keepOpen: true`）。不存在就 `new` 一个并保持，**绝不要关它**。
 - 不要同时开第二个 tab 播同一节：超星会判定"多终端登录"，把页面踢到 `i.mooc.chaoxing.com/space/index`。
 - 不要和定时轮次并行手动操作，本机只有一个执行实例。
 
-## 1. 探状态（一次就够）
+## 2. 探状态（一次就够）
 
 用 `scripts/probe.js` 贴进 `mcp__browse__execute`（`tab` 传 `cx-study` 的 id）：
 
@@ -23,7 +23,7 @@
 - 未播完 → **本轮到此结束**，报一句进度。例外：剩余不足一两分钟时不收尾，短探等到播完，直接进第 2 步把本节测验做完。
 - `ended` 或页面出现「任务点已完成 / 待测验」→ 进第 2 步。
 
-## 2. 做本节章节测验
+## 3. 做本节章节测验
 
 1. 在学习页点顶部 tab：`Array.from(document.querySelectorAll('[id^=dct]')).find(e => e.innerText.trim() === '章节测验')`。
    - id 会互换，不要写死 `#dct3`。
@@ -41,17 +41,17 @@
 5. 提交：`find(e => (e.innerText||e.value||'').trim() === '提交')` → 等 2.5 秒 → `确定` → 等 7–8 秒 → 截图读分。
 6. 把得分写回 `config/course.json` 对应 section 的 `quizScore`，`status` 改 `done`。
 
-## 3. 进下一节
+## 4. 进下一节
 
 `goto` 下一节 `studentstudy` URL，等 9 秒，点顶部「视频」tab，确认 `video` 在 `playing`（`0:0x / 时长`）。恢复 `setViewportSize({width:1707,height:1067})`。
 
 下一节交给下一轮开播即可，本轮不必守着。
 
-## 4. 收尾报告
+## 5. 收尾报告
 
 2–4 句，必须包含：本节名称与视频进度（或已完成）、本章测验得分、当前停在哪一节、下一节是什么。只写"已执行完毕"等于没执行。
 
-## 5. 断流与异常
+## 6. 断流与异常
 
 - `currentTime` 数分钟不动、`readyState` 掉到 0：整页 `goto` 本节 `studentstudy` 重载，播放器重建后按服务端进度续播，累计时长照记。
 - 被踢到空间首页：说明有第二个 tab 或另一台设备在播，先关掉多余 tab 再 `goto` 回本节。

@@ -1,5 +1,5 @@
 {
-  "_comment": "把本文件复制为 config/cron-jobs.json 再用。cron-jobs.json 已在 .gitignore 里排除；任务 id 属于个人账号，不要提交。",
+  "_comment": "把本文件复制为 config/cron-jobs.json 再用。",
   "platformConstraints": {
     "minExecIntervalSec": 3600,
     "note": "同一任务两次执行最小间隔 1 小时；*/N（N<60）表达式服务端直接拒绝，报 cron interval too short, minExecInterval=3600 second。",
