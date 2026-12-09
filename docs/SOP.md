@@ -55,5 +55,5 @@
 
 - `currentTime` 数分钟不动、`readyState` 掉到 0：整页 `goto` 本节 `studentstudy` 重载，播放器重建后按服务端进度续播，累计时长照记。
 - 被踢到空间首页：说明有第二个 tab 或另一台设备在播，先关掉多余 tab 再 `goto` 回本节。
-- 弹题浮层：交给扩展 `extension/autoplay.js` 自动答，不抢它的 `running` 锁。
+- 弹题浮层：交给扩展 `extensions/autoplay/autoplay.js` 自动答，不抢它的 `running` 锁。
 - 验证码 / 登录失效：停下来报给用户，不要盲目重试。
